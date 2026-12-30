@@ -1,0 +1,36 @@
+# Keeps a copy of the public screenshots used in the READMEs,
+# so they do not break when one of the sites changes. Run it again to refresh them.
+name: Refresh screenshots
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/shots.yml]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p shots && cd shots
+          site=https://lucaspignataro.teamunit.dev/shots
+          unit=https://teamunit.dev/landing
+          get() { curl -fsSL --retry 3 "$1" -o "$2"; }
+          get $site/unit-empresa-desktop.webp unit.webp
+          get $site/planiar-landing-desktop.webp planiar.webp
+          get $site/notch-landing-desktop.webp notch.webp
+          get $site/ux-1-desktop.webp ux-1.webp
+          get $unit/pantalla-kanban.jpg unit-board.jpg
+          get $unit/paso-presupuesto.jpg unit-quote.jpg
+          get $unit/paso-trabajo.jpg unit-job.jpg
+          get $unit/paso-factura.jpg unit-invoice.jpg
+          get $unit/paso-cobro.jpg unit-payment.jpg
+          file --mime-type * | tee /dev/stderr | grep -vq 'image/' && exit 1 || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shots
+          git diff --cached --quiet || { git commit -m "Refresh screenshots"; git push; }
