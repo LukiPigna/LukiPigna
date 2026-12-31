@@ -21,7 +21,7 @@ I build products and the LLM systems inside them, and run the infrastructure und
 <td width="50%" valign="top">
 <a href="https://github.com/LukiPigna/gbrain-case-study"><img src="https://raw.githubusercontent.com/LukiPigna/gbrain-case-study/main/cover.svg" width="100%" alt="gbrain. A cloud of documents as points; a query in the middle connects to its nearest neighbours."></a>
 <br><b><a href="https://github.com/LukiPigna/gbrain-case-study">gbrain</a></b>
-<br>Semantic search over company documents, meetings and code, served to LLM clients over MCP. Embeddings run on our own GPU.
+<br>Our modified version of Garry Tan's open-source GBrain, with our own tools and file ingestion, to search company documents, meetings and code over MCP.
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/LukiPigna/unit-case-study"><img src="shots/unit.webp" width="100%" alt="Unit's home page, with the app open on a builder's board of jobs. The data is sample data."></a>
