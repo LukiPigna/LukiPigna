@@ -1,4 +1,4 @@
-<a href="https://lucaspignataro.teamunit.dev"><img src="header.svg" width="100%" alt="Lucas Pignataro. Below the name, a UART signal that spells the initials L and P."></a>
+<a href="https://lucaspignataro.teamunit.dev"><img src="header.svg" width="100%" alt="Lucas Pignataro. Below the name, a glowing light sends out a UART signal that spells the initials L and P."></a>
 
 I build products and the LLM systems inside them, and run the infrastructure underneath. Co-founder of [Unit](https://teamunit.dev), a two-person software studio in Buenos Aires.
 
